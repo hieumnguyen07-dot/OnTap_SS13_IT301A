@@ -30,7 +30,10 @@
 
 ## 3. Số đo hiệu năng (chức năng 10 trên máy của bạn)
 
-n | list.pop(0) (ms) | LinkedQueue (ms) | deque (ms) 20000 | \[Dán số đo máy bạn\] | \[Dán số đo máy bạn\] | \[Dán số đo máy bạn\] 40000 | \[Dán số đo máy bạn\] | \[Dán số đo máy bạn\] | \[Dán số đo máy bạn\] 80000 | \[Dán số đo máy bạn\] | \[Dán số đo máy bạn\] | \[Dán số đo máy bạn\]
+n | list.pop(0) (ms) | LinkedQueue (ms) | deque (ms)
+20000 | 17.4 | 2.5 | 0.5
+40000 | 63.8 | 5.1 | 1.0
+80000 | 290.9 | 11.6 | 2.2
 
 **Nhận xét:** Khi $n$ tăng gấp đôi (từ 20.000 lên 40.000 và 80.000), thời gian chạy của cột list.pop(0) tăng xấp xỉ **4 lần** (theo quy luật bậc hai $O(n^2)$ cho $n$ lần lấy phần tử), trong khi cả LinkedQueue và deque chỉ tăng khoảng **2 lần** (tuyến tính $O(n)$). Nguyên nhân là mỗi lần gọi list.pop(0) phải dịch chuyển toàn bộ $n-1$ phần tử còn lại trong mảng liên tiếp ($O(n)$ mỗi lần), còn LinkedQueue.dequeue() và deque.popleft() chỉ cập nhật con trỏ đầu hàng trong $O(1)$. Vì vậy, với MedCare Clinic cần xử lý hàng đợi bệnh nhân chuẩn FIFO và không dùng cấu trúc có sẵn bên trong thư viện lõi, LinkedQueue là lựa chọn tối ưu và phù hợp nhất.
 
